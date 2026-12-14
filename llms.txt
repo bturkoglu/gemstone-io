@@ -1,0 +1,23 @@
+# gemstone-io
+
+> Python library for the T3 Gemstone O1 board (TI AM67A / J722S): on-board ICM-20948 IMU, PWM, servos, ESC motors with a guardian process, GPIO (LED, Button), SocketCAN and ONNX models on the C7x/MMA accelerator through TIDL. Install with `pip install gemstone-io`; import as `gemstone`. Off the board it uses a simulated device (GEMSTONE_MOCK=1).
+
+Key facts for code generation:
+- Import names: `from gemstone import IMU, Motor, Servo, PWMOutput, LED, Button, DigitalInput, DigitalOutput, Model, CANBus, info`.
+- IMU: `IMU(accel_range_g=4, gyro_range_dps=500, rate_div=0, accel_dlpf=None, gyro_dlpf=None, device="/dev/spidev0.3")`; `read()` returns `ImuSample(t, ax, ay, az, gx, gy, gz, temp_c)` in m/s², rad/s, °C; `stream(seconds)` yields every sample at 1125/(1+rate_div) Hz.
+- PWM pins: GPIO12, GPIO16, GPIO18 (ECAP0-2), GPIO5, GPIO14 (EPWM0 A/B), GPIO6, GPIO13 (EPWM1 A/B). Each needs its overlay in /boot/uEnv.txt (e.g. pwm-ecap0-gpio12). Outputs of one EPWM unit share a frequency.
+- `Motor(pin, idle_us=1000, full_us=2000, frequency=400, max_throttle=0.65, ramp_per_s=0.5)`: `arm()`, `throttle = x`, `set_throttle(x, ramp=False)`, `stop()`. A guardian process restores idle when the program dies (including kill -9).
+- `Servo(pin, min_us=1000, max_us=2000)`: `value` in -1..1. `PWMOutput(pin, frequency)`: `duty` 0..1 or `pulse_us`.
+- GPIO lines are found by name ("GPIO17"); needs `sudo apt install python3-libgpiod`.
+- `Model(path, artifacts=None, device="auto")`: `run(*inputs)`, `benchmark()`, `on_accelerator`. TIDL artifacts come from TI edgeai-tidl-tools 11_00_06_00 for the board's TIDL 11.0.
+- `CANBus("can0")`: `send(id, data)`, `recv(timeout)`; bring the link up with `ip link set can0 up type can bitrate ...`.
+- Python is not hard real-time; for bounded 1 kHz loops use C or the Simulink target.
+
+## Docs
+- [README](https://github.com/bturkoglu/gemstone-io/blob/main/README.md): install, examples, FAQ
+- [AGENTS.md](https://github.com/bturkoglu/gemstone-io/blob/main/AGENTS.md): rules for AI coding assistants writing code for the T3 Gemstone O1
+- [Documentation site](https://bturkoglu.github.io/gemstone-io/)
+
+## Related
+- [T3 Gemstone O1 Target for Simulink](https://github.com/bturkoglu/t3-gemstone-o1-simulink): MATLAB/Simulink Embedded Coder target for the same board
+- [T3 Gemstone documentation](https://docs.t3gemstone.org): board, image, overlays, edge AI

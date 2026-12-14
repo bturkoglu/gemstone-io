@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use gemstone-io in your work, please cite it as below."
+title: "gemstone-io: Python library for the T3 Gemstone O1 (TI AM67A)"
+type: software
+authors:
+  - family-names: "Türkoğlu"
+    given-names: "Bahaeddin"
+    orcid: "https://orcid.org/0000-0003-0255-8422"
+    affiliation: "Ankara University"
+repository-code: "https://github.com/bturkoglu/gemstone-io"
+url: "https://bturkoglu.github.io/gemstone-io/"
+license: MIT
+version: "0.1.0.dev0"
+keywords:
+  - T3 Gemstone O1
+  - TI AM67A
+  - edge AI
+  - TIDL
+  - IMU
+  - PWM
+  - robotics
+  - Python

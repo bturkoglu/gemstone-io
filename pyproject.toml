@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gemstone-io"
+dynamic = ["version"]
+description = "Simple Python library for the T3 Gemstone O1 (TI AM67A): IMU, PWM, servo, ESC motor, GPIO, CAN and ONNX models on the C7x/MMA accelerator (TIDL)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Bahaeddin Türkoğlu" }]
+keywords = [
+  "t3-gemstone", "t3-gemstone-o1", "ti-am67a", "am67a", "j722s", "edge-ai", "tidl", "c7x",
+  "imu", "icm-20948", "pwm", "esc", "drone", "robotics", "gpio", "socketcan", "embedded-linux",
+  "raspberry-pi-alternative", "gpiozero",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Hardware",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Embedded Systems",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+can = ["python-can>=4"]
+ai = ["numpy"]
+dev = ["pytest>=7", "numpy"]
+
+[project.urls]
+Homepage = "https://github.com/bturkoglu/gemstone-io"
+Documentation = "https://bturkoglu.github.io/gemstone-io/"
+Source = "https://github.com/bturkoglu/gemstone-io"
+Issues = "https://github.com/bturkoglu/gemstone-io/issues"
+"Simulink target" = "https://github.com/bturkoglu/t3-gemstone-o1-simulink"
+"T3 Gemstone docs" = "https://docs.t3gemstone.org"
+
+[project.scripts]
+gemstone = "gemstone.__main__:main"
+
+[tool.hatch.version]
+path = "src/gemstone/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gemstone"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

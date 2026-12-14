@@ -1,0 +1,15 @@
+site_name: gemstone-io — Python for the T3 Gemstone O1
+site_description: Python library for the T3 Gemstone O1 (TI AM67A) board — IMU, PWM, servo, ESC motor, GPIO, CAN and ONNX models on the C7x/MMA accelerator (TIDL).
+site_url: https://bturkoglu.github.io/gemstone-io/
+repo_url: https://github.com/bturkoglu/gemstone-io
+site_author: Bahaeddin Türkoğlu
+theme:
+  name: material
+  language: en
+nav:
+  - Home: index.md
+  - Quick start: quickstart.md
+  - FAQ: faq.md
+  - For AI coding assistants: ai-coding.md
+plugins:
+  - search
