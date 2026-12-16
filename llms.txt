@@ -4,7 +4,7 @@
 
 Key facts for code generation:
 - Import names: `from gemstone import IMU, Motor, Servo, PWMOutput, LED, Button, DigitalInput, DigitalOutput, Model, CANBus, info`.
-- IMU: `IMU(accel_range_g=4, gyro_range_dps=500, rate_div=0, accel_dlpf=None, gyro_dlpf=None, device="/dev/spidev0.3")`; `read()` returns `ImuSample(t, ax, ay, az, gx, gy, gz, temp_c)` in m/s², rad/s, °C; `stream(seconds)` yields every sample at 1125/(1+rate_div) Hz.
+- IMU: `IMU(accel_range_g=4, gyro_range_dps=500, rate_div=0, accel_dlpf=7, gyro_dlpf=7, device="/dev/spidev0.3")` (filters on; rate_div works only with filters on); `read()` returns `ImuSample(t, ax, ay, az, gx, gy, gz, temp_c)` in m/s², rad/s, °C; `stream(seconds)` yields every sample at 1125/(1+rate_div) Hz.
 - PWM pins: GPIO12, GPIO16, GPIO18 (ECAP0-2), GPIO5, GPIO14 (EPWM0 A/B), GPIO6, GPIO13 (EPWM1 A/B). Each needs its overlay in /boot/uEnv.txt (e.g. pwm-ecap0-gpio12). Outputs of one EPWM unit share a frequency.
 - `Motor(pin, idle_us=1000, full_us=2000, frequency=400, max_throttle=0.65, ramp_per_s=0.5)`: `arm()`, `throttle = x`, `set_throttle(x, ramp=False)`, `stop()`. A guardian process restores idle when the program dies (including kill -9).
 - `Servo(pin, min_us=1000, max_us=2000)`: `value` in -1..1. `PWMOutput(pin, frequency)`: `duty` 0..1 or `pulse_us`.

@@ -68,14 +68,16 @@ class IMU:
     Args:
         accel_range_g: 2, 4, 8 or 16.
         gyro_range_dps: 250, 500, 1000 or 2000.
-        rate_div: output data rate = 1125 Hz / (1 + rate_div).
-        accel_dlpf, gyro_dlpf: low-pass filter setting 0-7, or None to bypass the filter.
+        rate_div: output data rate = 1125 Hz / (1 + rate_div). Applies only while the low-pass filters are on.
+        accel_dlpf, gyro_dlpf: low-pass filter setting 0-7 (default 7, the setting used for the X500 vibration
+            recordings), or None to bypass the filter; then the chip runs at its fixed rates (accelerometer
+            4.5 kHz, gyroscope 9 kHz) and rate_div is ignored.
         device: spidev node of the IMU.
         spi_hz: SPI clock.
     """
 
     def __init__(self, accel_range_g: int = 4, gyro_range_dps: int = 500, rate_div: int = 0,
-                 accel_dlpf: int | None = None, gyro_dlpf: int | None = None,
+                 accel_dlpf: int | None = 7, gyro_dlpf: int | None = 7,
                  device: str = "/dev/spidev0.3", spi_hz: int = 7_000_000) -> None:
         if accel_range_g not in ACCEL_RANGES_G:
             raise ValueError(f"accel_range_g must be one of {ACCEL_RANGES_G}")
@@ -87,7 +89,8 @@ class IMU:
             if d is not None and not 0 <= d <= 7:
                 raise ValueError("dlpf must be 0-7 or None")
         afs, gfs = ACCEL_RANGES_G.index(accel_range_g), GYRO_RANGES_DPS.index(gyro_range_dps)
-        self.rate_hz = 1125.0 / (1 + rate_div)
+        bypass = accel_dlpf is None or gyro_dlpf is None
+        self.rate_hz = 4500.0 if bypass else 1125.0 / (1 + rate_div)
         self._acc_scale = G0 / _ACC_LSB_PER_G[afs]
         self._gyro_scale = math.radians(1.0) / _GYRO_LSB_PER_DPS[gfs]
         self._mock = mock_enabled()
