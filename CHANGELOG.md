@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (16 December 2026)
+
+- README and documentation rewritten in plain sections. No code changes.
+
 ## 0.1.0 (16 December 2026)
 
 - First version: IMU (ICM-20948), PWMOutput, Servo, Motor with guardian process, LED, Button, DigitalInput,

@@ -13,7 +13,7 @@ from .gpio import LED, Button, DigitalInput, DigitalOutput
 from .imu import IMU, ImuSample
 from .pwm import PWM_PINS, Motor, PWMOutput, Servo
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 def __getattr__(name: str):  # optional dependencies load only when used
