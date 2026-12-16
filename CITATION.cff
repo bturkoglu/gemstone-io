@@ -10,7 +10,8 @@ authors:
 repository-code: "https://github.com/bturkoglu/gemstone-io"
 url: "https://bturkoglu.github.io/gemstone-io/"
 license: MIT
-version: "0.1.0.dev0"
+version: "0.1.0"
+date-released: "2026-12-16"
 keywords:
   - T3 Gemstone O1
   - TI AM67A

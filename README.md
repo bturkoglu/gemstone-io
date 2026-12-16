@@ -17,10 +17,11 @@ m.throttle = 0.3            # ramps smoothly to 30 %
 m.stop()
 ```
 
-> **Status: v0.1, early development.** The IMU, PWM and guardian code is ported from the
-> [T3 Gemstone O1 Target for Simulink](https://github.com/bturkoglu/t3-gemstone-o1-simulink), which runs on the
-> board. The Python port itself passes its tests on a simulated board and has **not yet been tested on the O1**. Board
-> test results are welcome as issues.
+> **Status: v0.1.** Tested on a T3 Gemstone O1 on 16 December 2026: IMU at 1135 Hz, PWM on four motor channels, the
+> guardian after `kill -9`, and a motor on an X500 frame with the propeller on
+> ([test record](docs/board-tests/2026-12-16_o1.md)). GPIO, CAN and `Model` are not yet tested on the board. The IMU,
+> PWM and guardian code is ported from the
+> [T3 Gemstone O1 Target for Simulink](https://github.com/bturkoglu/t3-gemstone-o1-simulink).
 
 ## Install
 
@@ -140,10 +141,11 @@ PWMOutput, IMU and CANBus classes with the same style of API.
 [T3 Gemstone O1 Target for Simulink](https://github.com/bturkoglu/t3-gemstone-o1-simulink) (Embedded Coder, external
 mode, PIL, HIL and TIDL blocks).
 
-**Do I need root?** Reading the IMU needs access to `/dev/spidev0.3`; PWM needs write access to `/sys/class/pwm`. Run
-with `sudo` or add a udev rule.
+**Do I need root?** The IMU works without root on the T3 image, because the `gemstone` user is in the `spi` group. PWM needs
+write access to `/sys/class/pwm`: run with `sudo` or add a udev rule.
 
-**Is it real-time?** Python is not hard real-time. For control loops at 1 kHz with bounded latency use C or the
+**Is it real-time?** Python is not hard real-time: in the board test the longest gap between two IMU samples was
+4.6 ms against a 0.89 ms period. For control loops at 1 kHz with bounded latency use C or the
 Simulink target; gemstone-io is for prototyping, data logging, teaching and AI pipelines.
 
 **Can I develop without the board?** Yes. Off the board every class uses a simulated device, so tests and notebooks
