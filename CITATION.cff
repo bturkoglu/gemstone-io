@@ -7,6 +7,14 @@ authors:
     given-names: "Bahaeddin"
     orcid: "https://orcid.org/0000-0003-0255-8422"
     affiliation: "Ankara University"
+doi: "10.5281/zenodo.25286213"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25286213"
+    description: "Concept DOI, all versions"
+  - type: doi
+    value: "10.5281/zenodo.25286214"
+    description: "Version 0.1.0"
 repository-code: "https://github.com/bturkoglu/gemstone-io"
 url: "https://bturkoglu.github.io/gemstone-io/"
 license: MIT

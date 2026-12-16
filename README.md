@@ -1,5 +1,9 @@
 # gemstone-io: Python library for the T3 Gemstone O1 (TI AM67A)
 
+[![tests](https://github.com/bturkoglu/gemstone-io/actions/workflows/ci.yml/badge.svg)](https://github.com/bturkoglu/gemstone-io/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25286213.svg)](https://doi.org/10.5281/zenodo.25286213)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **gemstone-io** is a simple Python library for the **T3 Gemstone O1** development board (TI AM67A / J722S). With it you
 can read the on-board **IMU**, drive **PWM** outputs, **servos** and **ESC motors**, switch **GPIO** pins, use the
 **CAN** bus and run **ONNX models on the C7x/MMA AI accelerator (TIDL)**, each in a few lines of code. Think
@@ -174,7 +178,12 @@ TEKNOFEST takımları, öğrenciler ve araştırmacılar için yazıldı. Kurulu
 
 ## Cite
 
-If you use gemstone-io in published work, please cite it (see [`CITATION.cff`](CITATION.cff)).
+If you use gemstone-io in published work, please cite it:
+
+> Türkoğlu, B. (2026). *gemstone-io: Python library for the T3 Gemstone O1 (TI AM67A)*. Zenodo.
+> https://doi.org/10.5281/zenodo.25286213
+
+The DOI above always points to the latest version; [`CITATION.cff`](CITATION.cff) has the details.
 
 ## License
 
