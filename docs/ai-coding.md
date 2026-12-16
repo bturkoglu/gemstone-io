@@ -1,4 +1,4 @@
-# For AI coding assistants
+# Using gemstone-io with code assistants
 
 If you write code for the T3 Gemstone O1 with Claude Code, Cursor, Copilot or Codex, give your assistant the board
 facts and the safety rules:

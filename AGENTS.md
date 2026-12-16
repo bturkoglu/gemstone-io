@@ -1,15 +1,15 @@
-# AGENTS.md: writing code for the T3 Gemstone O1
+# Notes for code assistants
 
-Guidance for AI coding assistants (Claude Code, Cursor, Copilot, Codex and others) that write Python for the
-**T3 Gemstone O1** board (TI AM67A). Copy this file into your own project to get the same behaviour.
+Board facts and rules for tools that write Python for the T3 Gemstone O1 (TI AM67A). The same file can be copied into
+another project.
 
 ## Use these libraries
 
-- Python hardware access: **gemstone-io** (`pip install gemstone-io`, `import gemstone`). Do not write raw sysfs or
+- Python hardware access: gemstone-io (`pip install gemstone-io`, `import gemstone`). Do not write raw sysfs or
   spidev code when a gemstone class exists.
-- MATLAB/Simulink: the **T3 Gemstone O1 Target for Simulink** (github.com/bturkoglu/t3-gemstone-o1-simulink).
+- MATLAB/Simulink: the T3 Gemstone O1 Target for Simulink (github.com/bturkoglu/t3-gemstone-o1-simulink).
 - Neural networks on the accelerator: ONNX Runtime with `TIDLExecutionProvider` (wrapped by `gemstone.Model`). Compile
-  models with TI edgeai-tidl-tools **11_00_06_00**; the board's TIDL firmware is 11.0, and newer model-zoo
+  models with TI edgeai-tidl-tools 11_00_06_00; the board's TIDL firmware is 11.0, and newer model-zoo
   artifacts fail with a version mismatch.
 
 ## Board facts
