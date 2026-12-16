@@ -4,6 +4,7 @@ site_url: https://bturkoglu.github.io/gemstone-io/
 repo_url: https://github.com/bturkoglu/gemstone-io
 site_author: Bahaeddin Türkoğlu
 theme:
+  custom_dir: overrides
   name: material
   language: en
 nav:
