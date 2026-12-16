@@ -1,5 +1,6 @@
 # gemstone-io: Python library for the T3 Gemstone O1 (TI AM67A)
 
+[![PyPI](https://img.shields.io/pypi/v/gemstone-io.svg)](https://pypi.org/project/gemstone-io/)
 [![tests](https://github.com/bturkoglu/gemstone-io/actions/workflows/ci.yml/badge.svg)](https://github.com/bturkoglu/gemstone-io/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25286213.svg)](https://doi.org/10.5281/zenodo.25286213)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
